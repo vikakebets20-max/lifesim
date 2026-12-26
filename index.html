@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Life Simulator — Симулятор жизни</title>
+<link rel="stylesheet" href="style.css">
+<script src="data.js" defer></script>
+<script src="game.js" defer></script>
+</head>
+<body>
+<div class="app" id="life-game">
+ <header class="header">
+  <div class="profile-head">
+   <div class="avatar" id="heroAvatar"></div>
+   <div>
+    <div class="small logo-text">LIFE SIMULATOR</div>
+    <h1>🌍 Моя жизнь</h1>
+    <div class="flex center" style="gap:7px"><div class="hero-name" id="heroName">Имя Фамилия</div><button class="rename-btn" id="heroRename" title="Переименовать героя">✏️</button></div>
+    <div class="small hero-gender" id="heroGender">Пол: —</div>
+    <div class="small muted">Твоя история. Твои решения. Твоя судьба.</div>
+    <div class="small hero-looks" id="heroLooks">✨ Привлекательность: 50%</div>
+    <div class="small hero-location" id="heroLocation">🌍 Место рождения</div>
+    <div class="small hero-mood" id="heroMood"></div>
+    <div class="small hero-diseases" id="heroDiseases"></div>
+   </div>
+  </div>
+  <div class="header-actions flex gap">
+   <button class="btn" id="themeToggle" title="Переключить тему">☀️ Тема</button>
+   <button class="btn" id="saveBtn" title="Сохранения">💾 Сохранения</button>
+   <button class="btn" id="restart">↻ Новая жизнь</button>
+   <button class="btn primary" id="nextYear">Прожить год →</button>
+  </div>
+ </header>
+
+ <section class="panel feed-panel">
+  <div class="flex between center feed-heading">
+   <div class="section-title">📜 Лента жизни</div>
+   <span class="pill" id="feedCount">0 событий</span>
+  </div>
+  <div id="feed" class="small">
+   <div class="muted">Твоя история начинается...</div>
+  </div>
+ </section>
+
+ <section class="grid two four stats">
+  <div class="panel statcard">
+   <div class="small muted">🎂 Возраст</div>
+   <div class="text-xl" id="age">0 лет</div>
+   <div class="small muted" id="stage">Младенец</div>
+  </div>
+  <div class="panel statcard">
+   <div class="small muted">💰 Баланс</div>
+   <div class="text-xl money" id="money">0 ₽</div>
+   <div class="small muted" id="income">Нет дохода</div>
+  </div>
+  <div class="panel statcard">
+   <div class="small muted">💼 Профессия</div>
+   <div id="job" class="stat-main">Нет работы</div>
+   <div class="small muted" id="salary">—</div>
+  </div>
+  <div class="panel statcard">
+   <div class="small muted">🏠 Жильё</div>
+   <div id="home" class="stat-main">С родителями</div>
+   <div class="small muted" id="rent">Без расходов</div>
+  </div>
+ </section>
+
+ <section class="grid two four stats" id="stats">
+  <div class="panel">
+   <div class="flex between"><span>❤️ Здоровье</span><b id="healthVal">100%</b></div>
+   <div class="statbar"><div id="healthBar" class="fill health-fill"></div></div>
+  </div>
+  <div class="panel">
+   <div class="flex between"><span>😊 Счастье</span><b id="happyVal">80%</b></div>
+   <div class="statbar"><div id="happyBar" class="fill happy-fill"></div></div>
+  </div>
+  <div class="panel">
+   <div class="flex between"><span>🧠 Ум</span><b id="intVal">50%</b></div>
+   <div class="statbar"><div id="intBar" class="fill int-fill"></div></div>
+  </div>
+  <div class="panel">
+   <div class="flex between"><span>⚡ Энергия</span><b id="energyVal">100%</b></div>
+   <div class="statbar"><div id="energyBar" class="fill energy-fill"></div></div>
+  </div>
+ </section>
+
+ <nav class="tabs" id="tabs">
+  <button class="tab active" data-tab="life">📖 Жизнь</button>
+  <button class="tab" data-tab="work">💼 Работа</button>
+  <button class="tab" data-tab="study">📚 Развитие</button>
+  <button class="tab" data-tab="rest">🏖️ Отдых и имущество</button>
+  <button class="tab" data-tab="relationships">❤️ Отношения</button>
+ </nav>
+
+ <div class="grid main-grid">
+  <main class="panel content-panel" id="content"></main>
+  <aside class="panel">
+   <div class="section-title">📊 Статистика жизни</div>
+   <div class="small sidebar-stats">
+    <div class="flex between"><span class="muted">Образование</span><b id="education">Младенец</b></div>
+    <div class="flex between"><span class="muted">Стаж работы</span><b id="experience">0 лет</b></div>
+    <div class="flex between"><span class="muted">Всего заработано</span><b class="money" id="earned">0 ₽</b></div>
+    <div class="flex between"><span class="muted">Потрачено</span><b id="spent">0 ₽</b></div>
+    <div class="flex between"><span class="muted">🚗 Транспорт</span><b id="vehicle">Нет машины</b></div>
+    <div class="flex between"><span class="muted">💳 Долг по кредитам</span><b id="debt">—</b></div>
+    <div class="flex between"><span class="muted">📈 Кредитный рейтинг</span><b id="creditScore">—</b></div>
+    <div class="flex between"><span class="muted">Действий</span><b id="actions">0</b></div>
+   </div>
+   <hr>
+   <div class="section-title">🎯 Цели жизни</div>
+   <div class="small goals-list" id="goals"></div>
+   <hr>
+   <div class="small muted">
+    💡 Совет: решения влияют на характеристики, финансы и будущие события. Не забывай следить за здоровьем и энергией!
+   </div>
+  </aside>
+ </div>
+</div>
+
+<div id="overlay" class="overlay hidden">
+ <div class="modal" id="modal"></div>
+</div>
+</body>
+</html>

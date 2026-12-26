@@ -1,0 +1,878 @@
+
+:root {
+    color-scheme: dark;
+    --bg: #101522;
+    --panel: #171c2b;
+    --line: #293247;
+    --muted: #929bb0;
+    --text: #e5e7eb;
+    --text-strong: #f1f5f9;
+    --surface: #20283a;
+    --surface-border: #303b52;
+    --surface-2: #252e42;
+    --bar-bg: #30394d;
+    --tab-text: #aab3c7;
+    --event-bg: #252e42;
+    --event-border: #46516c;
+    --event-hover: #393b62;
+    --feed-line: #45416d;
+    --pill-bg: #30394d;
+    --pill-text: #c4cce0;
+    --overlay-bg: #080b13dc;
+    --modal-bg: #1b2233;
+    --modal-border: #48516b;
+    --avatar-bg: #252e42;
+    --avatar-border: #3b4660;
+    --tree-node-bg: #20283a;
+    --tree-node-border: #303b52;
+    --tree-hero-bg: #262c45;
+    --step-line: #6a6a8a;
+    --btn-border: #35415a;
+    --btn-bg: #252e42;
+    --btn-text: #f1f5f9;
+    --money: #65dfac;
+    --purple: #6655dc;
+    /* Атмосфера страны: значения подставляются скриптом (applyCountryTheme). */
+    --bg-1: #101522;
+    --bg-2: #0e1526;
+    --bg-3: #1c1013;
+    --glow-1: rgba(74, 114, 209, .26);
+    --glow-2: rgba(192, 57, 43, .22);
+    /* Плавная смена темы при переезде (поддерживается в современных браузерах). */
+    transition: --bg-1 .8s ease, --bg-2 .8s ease, --bg-3 .8s ease, --glow-1 .8s ease, --glow-2 .8s ease;
+}
+
+/* Регистрация переменных как анимируемых цветов — для плавного перехода между темами. */
+@property --bg-1 { syntax: '<color>'; inherits: true; initial-value: #101522; }
+@property --bg-2 { syntax: '<color>'; inherits: true; initial-value: #0e1526; }
+@property --bg-3 { syntax: '<color>'; inherits: true; initial-value: #1c1013; }
+@property --glow-1 { syntax: '<color>'; inherits: true; initial-value: rgba(74, 114, 209, .26); }
+@property --glow-2 { syntax: '<color>'; inherits: true; initial-value: rgba(192, 57, 43, .22); }
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+        radial-gradient(1100px 620px at 12% -8%, var(--glow-1), transparent 60%),
+        radial-gradient(1000px 560px at 92% 108%, var(--glow-2), transparent 62%),
+        linear-gradient(160deg, var(--bg-1) 0%, var(--bg-2) 54%, var(--bg-3) 100%);
+    background-attachment: fixed;
+    background-color: var(--bg-2);
+    color: var(--text);
+    font-family: Inter, system-ui, -apple-system, Segoe UI, sans-serif;
+}
+
+button {
+    font: inherit;
+}
+
+.app {
+    max-width: 1100px;
+    margin: auto;
+    padding: 22px 16px 40px;
+}
+
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    padding: 15px;
+}
+
+.muted {
+    color: var(--muted);
+}
+
+.money {
+    color: var(--money);
+}
+
+.small {
+    font-size: 12px;
+}
+
+.btn {
+    border: 1px solid var(--btn-border);
+    border-radius: 10px;
+    padding: 10px 13px;
+    background: var(--btn-bg);
+    color: var(--btn-text);
+    font-weight: 650;
+    font-size: 13px;
+    cursor: pointer;
+    transition: .15s;
+}
+
+.btn:hover {
+    filter: brightness(1.2);
+    transform: translateY(-1px);
+}
+
+.primary {
+    background: #6655dc;
+    border-color: #7968f0;
+    color: #fff;
+}
+
+.green {
+    background: #176b52;
+    border-color: #23866a;
+    color: #fff;
+}
+
+.red {
+    background: #813d50;
+    border-color: #a54c61;
+    color: #fff;
+}
+
+button:disabled {
+    opacity: .35;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+/* Заголовок */
+
+h1 {
+    font-size: 25px;
+    margin: 5px 0;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.profile-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-text {
+    letter-spacing: 3px;
+    color: #b5aaff;
+    font-weight: 800;
+}
+
+.hero-name {
+    font-size: 21px;
+    font-weight: 850;
+    line-height: 1.2;
+    margin: 2px 0 1px;
+    color: var(--text-strong);
+}
+
+.hero-gender {
+    color: #c4b5fd;
+    margin-bottom: 3px;
+}
+
+.hero-looks {
+    color: #eebd55;
+    margin-top: 4px;
+}
+
+.hero-location {
+    color: #8ad1ff;
+    margin-top: 3px;
+}
+
+.hero-mood {
+    color: #ffcf8a;
+    margin-top: 3px;
+    font-weight: 650;
+}
+
+.hero-diseases {
+    color: #ff9d9d;
+    margin-top: 3px;
+    font-weight: 650;
+}
+
+.header-actions {
+    display: flex;
+    gap: 10px;
+}
+
+/* Сетка и расположение */
+
+.grid {
+    display: grid;
+    gap: 9px;
+}
+
+.two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.four {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.flex {
+    display: flex;
+}
+
+.between {
+    justify-content: space-between;
+}
+
+.center {
+    align-items: center;
+}
+
+.wrap {
+    flex-wrap: wrap;
+}
+
+.gap {
+    gap: 10px;
+}
+
+.stats {
+    margin-bottom: 15px;
+}
+
+.statcard {
+    min-width: 0;
+}
+
+.stat-main {
+    font-weight: 750;
+    margin-top: 8px;
+}
+
+.main-grid {
+    grid-template-columns: minmax(0, 2fr) minmax(240px, 1fr);
+}
+
+.content-panel {
+    min-height: 260px;
+}
+
+.sidebar-stats {
+    display: grid;
+    gap: 13px;
+}
+
+.goals-list {
+    display: grid;
+    gap: 12px;
+}
+
+/* Характеристики */
+
+.statbar {
+    height: 9px;
+    background: var(--bar-bg);
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 8px;
+}
+
+.fill {
+    height: 100%;
+    border-radius: 20px;
+    transition: width .3s;
+}
+
+.health-fill {
+    background: #ef657b;
+    width: 100%;
+}
+
+.happy-fill {
+    background: #eebd55;
+    width: 80%;
+}
+
+.int-fill {
+    background: #8c7af2;
+    width: 50%;
+}
+
+.energy-fill {
+    background: #52c9a1;
+    width: 100%;
+}
+
+/* Вкладки */
+
+.tabs {
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    margin: 0 0 12px;
+    padding-bottom: 5px;
+}
+
+.tab {
+    padding: 10px 12px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 650;
+    color: var(--tab-text);
+    cursor: pointer;
+    white-space: nowrap;
+    border: 0;
+    background: transparent;
+}
+
+.tab.active {
+    background: #6655dc;
+    color: white;
+}
+
+/* Карточки действий */
+
+.action {
+    background: var(--surface);
+    border: 1px solid var(--surface-border);
+    border-radius: 12px;
+    padding: 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.action button {
+    margin-top: 5px;
+    width: 100%;
+}
+
+/* Иллюстрация автомобиля в карточке */
+.car-art {
+    background: linear-gradient(180deg, rgba(127,127,170,.07), rgba(127,127,170,.13));
+    border: 1px solid var(--surface-border);
+    border-radius: 10px;
+    padding: 8px 10px;
+    margin: -4px -4px 2px;
+}
+.car-art svg { width: 100%; height: auto; }
+
+/* События */
+
+.event-choice {
+    width: 100%;
+    text-align: left;
+    margin-top: 9px;
+    padding: 12px;
+    background: var(--event-bg);
+    border: 1px solid var(--event-border);
+    border-radius: 10px;
+    color: var(--text-strong);
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.event-choice:hover {
+    background: var(--event-hover);
+}
+
+/* Лента жизни */
+
+.feed {
+    border-left: 2px solid var(--feed-line);
+    padding: 2px 0 15px 13px;
+    margin-left: 6px;
+    position: relative;
+}
+
+.feed:before {
+    content: "";
+    position: absolute;
+    left: -6px;
+    top: 5px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #8775ed;
+}
+
+.feed-panel {
+    margin-top: 12px;
+    margin-bottom: 15px;
+}
+
+.feed-heading {
+    margin-bottom: 12px;
+}
+
+/* Заголовки и метки */
+
+.section-title {
+    font-size: 15px;
+    font-weight: 750;
+    margin-bottom: 12px;
+}
+
+.pill {
+    font-size: 11px;
+    background: var(--pill-bg);
+    padding: 4px 8px;
+    border-radius: 20px;
+    color: var(--pill-text);
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid var(--bar-bg);
+    margin: 16px 0;
+}
+
+/* Окна и модальные сообщения */
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: var(--overlay-bg);
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+}
+
+.modal {
+    background: var(--modal-bg);
+    border: 1px solid var(--modal-border);
+    border-radius: 18px;
+    padding: 22px;
+    width: min(440px, 100%);
+    max-height: 90vh;
+    overflow: auto;
+    box-shadow: 0 20px 70px #0009;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Аватары персонажей */
+
+.avatar {
+    width: 58px;
+    height: 58px;
+    flex: 0 0 58px;
+    border-radius: 16px;
+    background: var(--avatar-bg);
+    border: 1px solid var(--avatar-border);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    position: relative;
+}
+
+.avatar svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.avatar.small-avatar {
+    width: 48px;
+    height: 48px;
+    flex-basis: 48px;
+    border-radius: 13px;
+}
+
+.appearance-meta {
+    display: grid;
+    gap: 5px;
+    margin: 9px 0;
+}
+
+.appearance-meta span {
+    color: var(--muted);
+}
+
+/* Переключатель режимов вкладки «Отношения» */
+
+.rel-switch {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.rel-switch .btn {
+    flex: 1;
+}
+
+/* Кнопки-фильтры списка близких: Все / Семья / Друзья */
+.rel-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.rel-filter .btn {
+    flex: 1;
+    min-width: 90px;
+}
+
+/* Отдельный верхний блок «Партнёр / Супруг(а)» */
+.rel-partner {
+    border: 1px solid #6a4bc0;
+    background: linear-gradient(180deg, rgba(102, 85, 220, .16), rgba(102, 85, 220, .05));
+    border-radius: 15px;
+    padding: 13px;
+    margin-bottom: 14px;
+}
+
+.rel-partner-title {
+    font-weight: 800;
+    color: #c4b5fd;
+    margin-bottom: 10px;
+    font-size: 14px;
+    letter-spacing: .4px;
+}
+
+/* Категории списка близких: жёсткий порядок (партнёр → дети → родители → братья/сёстры → друзья). */
+.rel-group {
+    margin-bottom: 14px;
+}
+
+.rel-group-title {
+    font-weight: 800;
+    font-size: 14px;
+    letter-spacing: .4px;
+    color: #c4b5fd;
+    margin-bottom: 9px;
+}
+
+/* Категория «💔 Бывшие» — приглушённый красноватый оттенок. */
+.ex-title {
+    color: #f08a9b;
+}
+
+/* Подписи-кандидаты в окне выбора тайной связи и других событий с аватарами. */
+.event-choice .avatar {
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+}
+
+.event-choice .avatar.small-avatar {
+    width: 44px;
+    height: 44px;
+    flex-basis: 44px;
+    border-radius: 12px;
+}
+
+/* Блок «Найти нового друга / подругу» с выбором круга знакомств. */
+.rel-friend-add {
+    border: 1px dashed var(--surface-border);
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-top: 10px;
+    background: rgba(102, 85, 220, .06);
+}
+
+/* Семейное древо */
+
+.tree {
+    display: grid;
+    gap: 4px;
+}
+
+.tree-level-title {
+    font-size: 12px;
+    font-weight: 750;
+    color: #b5aaff;
+    letter-spacing: .5px;
+    text-align: center;
+    margin-bottom: 9px;
+}
+
+.tree-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    align-items: stretch;
+}
+
+.tree-node {
+    width: 136px;
+    background: var(--tree-node-bg);
+    border: 1px solid var(--tree-node-border);
+    border-radius: 12px;
+    padding: 11px 9px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    text-align: center;
+}
+
+.tree-node .avatar {
+    width: 52px;
+    height: 52px;
+    flex-basis: 52px;
+    border-radius: 14px;
+}
+
+.tree-node.hero {
+    border: 2px solid #7968f0;
+    background: var(--tree-hero-bg);
+    box-shadow: 0 0 0 3px rgba(102, 85, 220, .25);
+}
+
+.tree-node.dead {
+    opacity: .55;
+    filter: grayscale(.35);
+}
+
+.tree-name {
+    font-size: 12px;
+    font-weight: 750;
+    line-height: 1.25;
+}
+
+.tree-role {
+    font-size: 11px;
+    font-weight: 700;
+    color: #b5aaff;
+}
+
+.tree-age {
+    font-size: 11px;
+    color: #c4cce0;
+}
+
+.tree-job {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.tree-dead {
+    font-size: 11px;
+    font-weight: 700;
+    color: #ef9bb0;
+    margin-top: 2px;
+}
+
+.tree-connector {
+    position: relative;
+    height: 22px;
+}
+
+.tree-connector:before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--feed-line);
+    transform: translateX(-50%);
+}
+
+.tree-empty {
+    padding: 10px;
+}
+
+/* Пара «родитель + отчим/мачеха»: связь не по крови, поэтому пунктирная линия. */
+.tree-couple {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: center;
+}
+
+.tree-step-link {
+    font-size: 11px;
+    color: var(--muted);
+    border-top: 2px dashed var(--step-line);
+    padding-top: 3px;
+    min-width: 54px;
+    text-align: center;
+}
+
+.action.is-dead {
+    opacity: .72;
+}
+
+/* Адаптация для мобильных устройств */
+
+@media (max-width: 720px) {
+    .four {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .main-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .app {
+        padding: 15px 11px 30px;
+    }
+
+    .header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .header-actions {
+        display: flex;
+        width: 100%;
+    }
+
+    .header-actions button {
+        flex: 1;
+    }
+}
+
+@media (max-width: 420px) {
+    .panel {
+        padding: 12px;
+    }
+
+    .tab {
+        padding: 9px 10px;
+    }
+
+    .modal {
+        padding: 17px;
+    }
+
+    .tree-node {
+        width: calc(50% - 5px);
+    }
+}
+
+/* Кнопка-карандаш для переименования персонажей */
+
+.rename-btn {
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    padding: 2px 5px;
+    font-size: 11px;
+    line-height: 1;
+    cursor: pointer;
+    color: var(--muted);
+    vertical-align: middle;
+    transition: .15s;
+}
+
+.rename-btn:hover {
+    background: var(--surface-2);
+    border-color: var(--surface-border);
+    color: var(--text-strong);
+}
+
+input.btn {
+    font-family: inherit;
+    color: var(--btn-text);
+}
+
+/* Светлая тема: переменные поверхностей и текста + затемнение акцентных цветов для контраста */
+
+:root[data-theme="light"] {
+    color-scheme: light;
+    --panel: #f2f4fa;
+    --line: #dfe3ee;
+    --muted: #5f6a80;
+    --text: #2b3242;
+    --text-strong: #171d2b;
+    --surface: #ffffff;
+    --surface-border: #d9dfec;
+    --surface-2: #e9ecf6;
+    --bar-bg: #dde2ef;
+    --tab-text: #4d5872;
+    --event-bg: #eef0f8;
+    --event-border: #ccd4e6;
+    --event-hover: #dde3f4;
+    --feed-line: #b3a8ec;
+    --pill-bg: #e4e8f4;
+    --pill-text: #3d4665;
+    --overlay-bg: rgba(30, 36, 55, .45);
+    --modal-bg: #ffffff;
+    --modal-border: #ccd4e6;
+    --avatar-bg: #eef0f8;
+    --avatar-border: #d5dbe9;
+    --tree-node-bg: #ffffff;
+    --tree-node-border: #dfe3ee;
+    --tree-hero-bg: #eceefe;
+    --step-line: #9aa3b8;
+    --btn-border: #c6cde0;
+    --btn-bg: #e7eaf5;
+    --btn-text: #232b3d;
+    --money: #0e7a5f;
+}
+
+:root[data-theme="light"] .hero-gender,
+:root[data-theme="light"] .rel-partner-title,
+:root[data-theme="light"] .rel-group-title {
+    color: #5b4bc4;
+}
+
+:root[data-theme="light"] .logo-text,
+:root[data-theme="light"] .tree-role,
+:root[data-theme="light"] .tree-level-title {
+    color: #5b4bc4;
+}
+
+:root[data-theme="light"] .hero-looks {
+    color: #9a6a00;
+}
+
+:root[data-theme="light"] .hero-location {
+    color: #0b6cb8;
+}
+
+:root[data-theme="light"] .hero-mood {
+    color: #a35c00;
+}
+
+:root[data-theme="light"] .hero-diseases {
+    color: #b23a55;
+}
+
+:root[data-theme="light"] .tree-age {
+    color: #4a5568;
+}
+
+:root[data-theme="light"] .tree-dead {
+    color: #b23a55;
+}
+
+:root[data-theme="light"] .hero-name {
+    color: #171d2b;
+}
+
+/* === ����� ��������: ������ ������ ���������� === */
+.dynasty-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    text-align: left;
+    margin-bottom: 8px;
+    border-color: rgba(229, 192, 123, .45);
+    background: linear-gradient(135deg, rgba(229, 192, 123, .10), rgba(229, 192, 123, .03));
+}
+.dynasty-btn:hover {
+    border-color: #e5c07b;
+    background: linear-gradient(135deg, rgba(229, 192, 123, .18), rgba(229, 192, 123, .06));
+}
+.dynasty-info {
+    flex: 1;
+    min-width: 0;
+}
+.dynasty-crown {
+    font-size: 22px;
+    filter: drop-shadow(0 0 6px rgba(229, 192, 123, .6));
+}
